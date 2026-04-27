@@ -13,11 +13,12 @@ type TaskDetailNavigationProp = NativeStackNavigationProp<
 >;
 
 export const TaskDetailScreen = () => {
+  // 获取上一个页面传递过来的参数 (params)
   const route = useRoute<TaskDetailRouteProp>();
   const navigation = useNavigation<TaskDetailNavigationProp>();
   const { tasks } = useTasks();
 
-  // Find the latest task from context in case it was updated
+  // 尝试从全局状态中获取最新任务数据，如果找不到则使用路由传递过来的原始数据 fallback
   const task =
     tasks.find((t) => t.id === route.params.task.id) || route.params.task;
 
@@ -31,7 +32,7 @@ export const TaskDetailScreen = () => {
         <Text
           style={[
             styles.status,
-            task.status === "Done" ? styles.statusDone : styles.statusNotDone,
+            task.status === "Done" ? styles.statusDone : styles.statusNotDone, // 动态样式绑定
           ]}>
           {task.status}
         </Text>
@@ -51,6 +52,7 @@ export const TaskDetailScreen = () => {
   );
 };
 
+// Style
 const styles = StyleSheet.create({
   container: {
     flex: 1,

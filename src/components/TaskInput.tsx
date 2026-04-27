@@ -18,11 +18,14 @@ export const TaskInput: React.FC<TaskInputProps> = ({ onAddTask }) => {
   const [error, setError] = useState("");
 
   const handleAdd = () => {
+    // 判空提示
     if (!title.trim()) {
       setError("标题不能为空 (Title is required)");
       return;
     }
+    // 调用父组件传入的方法
     onAddTask(title.trim(), description.trim());
+    // 成功后清空输入框和错误状态
     setTitle("");
     setDescription("");
     setError("");
@@ -30,18 +33,19 @@ export const TaskInput: React.FC<TaskInputProps> = ({ onAddTask }) => {
 
   const handleTitleChange = (text: string) => {
     setTitle(text);
+    // 用户开始输入时清除报错
     if (error) setError("");
   };
 
   return (
     <View style={styles.container}>
       <TextInput
-        style={[styles.input, error ? styles.inputError : null]}
+        style={[styles.input, error ? styles.inputError : null]} // 数组形式可以组合多个样式
         placeholder="Enter task title..."
         placeholderTextColor="#999"
         value={title}
-        onChangeText={handleTitleChange}
-        autoCorrect={false}
+        onChangeText={handleTitleChange} // 监听输入内容的变化
+        autoCorrect={false} // 关闭自动纠错
       />
       {error ? <Text style={styles.errorText}>{error}</Text> : null}
       <TextInput
@@ -50,9 +54,10 @@ export const TaskInput: React.FC<TaskInputProps> = ({ onAddTask }) => {
         placeholderTextColor="#999"
         value={description}
         onChangeText={setDescription}
-        multiline
-        numberOfLines={3}
+        multiline // 开启多行输入
+        numberOfLines={3} // 默认显示3行高度
       />
+      {/* TouchableOpacity 是一种常用的按钮包装器，点击时会有透明度变化的反馈 */}
       <TouchableOpacity
         style={styles.addButton}
         onPress={handleAdd}
